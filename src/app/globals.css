@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--bg-surface);
+  --color-foreground: var(--text-primary);
+  --color-border: var(--border-hairline);
+  --color-muted: var(--bg-subtle);
+  --color-muted-foreground: var(--text-muted);
+  --color-primary: var(--cta-bg);
+  --color-primary-foreground: var(--cta-fg);
+  --color-ring: var(--focus-ring);
+}
+
+:root,
+.light {
+  --bg-canvas: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f4f4f5;
+  --bg-muted: #e4e4e7;
+  --border-hairline: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --text-primary: #111113;
+  --text-secondary: #52525b;
+  --text-muted: #63636c;
+  --cta-bg: #111113;
+  --cta-fg: #fafafa;
+  --cta-hover: #27272a;
+  --focus-ring: #111113;
+
+  --status-ok-dot: #059669;
+  --status-ok-fg: #065f46;
+  --status-ok-bg: #ecfdf5;
+  --status-ok-border: #a7f3d0;
+
+  --status-warn-dot: #d97706;
+  --status-warn-fg: #92400e;
+  --status-warn-bg: #fffbeb;
+  --status-warn-border: #fde68a;
+
+  --status-danger-dot: #dc2626;
+  --status-danger-fg: #991b1b;
+  --status-danger-bg: #fef2f2;
+  --status-danger-border: #fecaca;
+
+  --status-info-dot: #2563eb;
+  --status-info-fg: #1e40af;
+  --status-info-bg: #eff6ff;
+  --status-info-border: #bfdbfe;
+
+  color-scheme: light;
+}
+
+.dark {
+  --bg-canvas: #000000;
+  --bg-surface: #0a0a0a;
+  --bg-subtle: #141416;
+  --bg-muted: #1f1f23;
+  --border-hairline: #242424;
+  --border-strong: #38383d;
+  --text-primary: #ededed;
+  --text-secondary: #a1a1aa;
+  --text-muted: #888888;
+  --cta-bg: #ededed;
+  --cta-fg: #0a0a0a;
+  --cta-hover: #ffffff;
+  --focus-ring: #ededed;
+
+  --status-ok-dot: #34d399;
+  --status-ok-fg: #6ee7b7;
+  --status-ok-bg: rgba(16, 185, 129, 0.12);
+  --status-ok-border: rgba(52, 211, 153, 0.28);
+
+  --status-warn-dot: #fbbf24;
+  --status-warn-fg: #fcd34d;
+  --status-warn-bg: rgba(245, 158, 11, 0.12);
+  --status-warn-border: rgba(251, 191, 36, 0.28);
+
+  --status-danger-dot: #f87171;
+  --status-danger-fg: #fca5a5;
+  --status-danger-bg: rgba(239, 68, 68, 0.12);
+  --status-danger-border: rgba(248, 113, 113, 0.28);
+
+  --status-info-dot: #60a5fa;
+  --status-info-fg: #93c5fd;
+  --status-info-bg: rgba(59, 130, 246, 0.12);
+  --status-info-border: rgba(96, 165, 250, 0.28);
+
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: "Onest", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: clip;
+  }
+
+  button,
+  a,
+  [role="button"],
+  [role="tab"] {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"].novaskill-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--bg-muted);
+  outline: none;
+}
+
+input[type="range"].novaskill-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--cta-bg);
+  border: 2px solid var(--bg-surface);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.24);
+  cursor: pointer;
+}
+
+input[type="range"].novaskill-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--cta-bg);
+  border: 2px solid var(--bg-surface);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.24);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html.theme-freeze *,
+html.theme-freeze *::before,
+html.theme-freeze *::after {
+  transition: none !important;
+}
